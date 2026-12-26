@@ -1,49 +1,84 @@
-# RGB Controller
+<p align="center">
+  <img src="assets/icon.png" alt="" width="112">
+</p>
 
-One Windows app for all the lights of a PC, instead of a program from every maker.
+<h1 align="center">RGB Controller</h1>
 
-<img alt="The app's picture of the setup: two monitors, an open case with two fans and a graphics card, and a keyboard, all lit in pink" src="docs/setup.png" width="480">
+<p align="center">
+  All the lights in your PC, in one app.
+  <br>
+  For Windows, written in Rust.
+</p>
 
-- **One colour for everything**, or a colour, effect, speed and brightness for each device.
-- **A picture of the setup** that shows what each device is doing. Click a device to change it.
-- **Remembers your choices** and puts the lights back when it starts.
-- **Light on the PC.** Close to no processor time while nothing changes.
+<p align="center">
+  <a href="#works-with">Works with</a> ·
+  <a href="#light-finder">Light Finder</a> ·
+  <a href="#build-it">Build it</a>
+</p>
 
-## What it works with
+<p align="center">
+  <img src="docs/app.webp" alt="RGB Controller with a list of devices on the left, effects and colours in the middle, and on the right a picture of the whole setup with its lights moving: two monitors, an open case with two fans and a graphics card, and a keyboard">
+</p>
 
-It only talks to the exact models below, all checked on the real thing. Anything else is left alone,
-even if it looks similar, because the wrong command can do damage.
+Every maker of lights has its own program for them. This is one app for all of mine: keyboard, fans,
+motherboard, graphics card and monitor.
 
-| Device | How it is reached |
-|---|---|
-| CIDOO V87 keyboard, by cable or its 2.4 GHz receiver | USB, VIA protocol |
-| MSI MAG B550 Tomahawk, and the fans and strips on its light headers | USB, Mystic Light |
-| Colorful iGame RTX 3080 Ti Advanced | NVIDIA's driver, I²C |
-| ASUS ROG Strix XG27AQDMG monitor, the lights on the back | USB, Aura |
-| The same monitor, the logo on the front | Video cable, DDC/CI |
+- **Everything at once, or one by one.** Pick one colour for the whole setup, or give each device its
+  own colour, effect and brightness.
+- **See it before you look under the desk.** The picture of the setup lights up and moves along with
+  the real thing. Click a device in it to change it.
+- **It remembers.** Your lights come back the way you left them.
+- **Easy on the PC.** It uses next to no processor time.
+
+## Works with
+
+| Device | Effects | Connection |
+|:--|:-:|:--|
+| **CIDOO V87** keyboard | 24 | Cable or 2.4 GHz receiver |
+| **MSI MAG B550 Tomahawk** motherboard, with the fans and strips plugged into it | 14 | USB, inside the PC |
+| **Colorful iGame RTX 3080 Ti Advanced** graphics card | 3 | NVIDIA's driver |
+| **ASUS ROG Strix XG27AQDMG** monitor, lights on the back | 5 | USB |
+| The same monitor, logo on the front | On or off | Video cable |
+
+These are the exact models I own and have tested. RGB Controller leaves everything else alone.
 
 ## Light Finder
 
-A second, separate program for PCs with other devices. It lists everything that could have lights and
-saves that as a text file, which is the first step to adding support for them. It only reads what
-Windows already knows: no device gets a command, and serial numbers and names of people stay out of
-the file.
+Got other devices? Light Finder is a small program that lists everything in a PC that could have
+lights. That list is the first step to adding them.
 
-## Building it
+<p align="center">
+  <a href="https://github.com/abdullahlheab/rgb-controller/releases/latest/download/Light-Finder.exe"><b>Download Light Finder</b></a>
+  <br>
+  <sub>Windows 10 or 11, 64-bit. Nothing to install.</sub>
+</p>
 
-Needs [Rust](https://rustup.rs) with the MSVC toolchain, on Windows 10 or 11.
+1. Open it and answer the questions you know the answer to.
+2. Press **Save the report**.
+3. Send "Lights report.txt" from your desktop to whoever asked you for it.
+
+It only looks. Your lights and settings stay as they are, nothing is sent anywhere, and the report
+leaves out serial numbers and your name.
+
+> [!NOTE]
+> Windows warns you the first time, because the program isn't signed. If you trust the download,
+> choose **More info**, then **Run anyway**.
+
+## Build it
+
+You need [Rust](https://rustup.rs) and Windows 10 or 11.
 
 ```powershell
+git clone https://github.com/abdullahlheab/rgb-controller
+cd rgb-controller
 cargo run --release
 ```
 
-```powershell
-cargo run --release --bin light-finder
-```
+For Light Finder, end with `cargo run --release --bin light-finder` instead.
 
 ## Thanks
 
-What the motherboard, graphics card and monitor expect to be told comes from the work of the
-[OpenRGB](https://openrgb.org) project.
+To [OpenRGB](https://openrgb.org), whose work showed how to talk to the motherboard, the graphics card
+and the monitor.
 
-This app has nothing to do with the makers of these devices. Use it at your own risk.
+<sub>A hobby project, not connected to the makers of these devices.</sub>
