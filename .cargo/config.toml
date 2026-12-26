@@ -1,0 +1,5 @@
+include = [{ path = "local.toml", optional = true }]
+
+# Puts Microsoft's C library in the programs, so that they also start on a PC without it.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-Ctarget-feature=+crt-static"]

@@ -1,0 +1,10 @@
+/target
+*.pdb
+.vscode/
+.idea/
+.claude/
+
+# Only for the PC this is written on, and built programs.
+/.cargo/local.toml
+/msi_original.bin
+*.exe
